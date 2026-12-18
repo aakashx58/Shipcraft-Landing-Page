@@ -2,6 +2,8 @@
 
 A single-file product landing page for **Shipcraft**, built with plain HTML, CSS, and vanilla JavaScript inside `index.html` with no framework or build step required.
 
+<img width="2608" height="1496" alt="Macbook-Air-localhost (5)" src="https://github.com/user-attachments/assets/dbfd5268-752b-4e9e-99b1-14bea1963e81" />
+
 ## Sections
 
 - **Header**: Sticky three-zone navigation bar with the amber sail mark, section links, and primary CTA.
