@@ -1,0 +1,3233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shipcraft — Closing CTA &amp; Footer</title>
+    <meta
+      name="description"
+      content="Closing CTA and footer section for Shipcraft, an app builder that keeps canvas, code, and native surfaces in sync."
+    />
+    <meta property="og:title" content="Shipcraft — Closing CTA &amp; Footer" />
+    <meta
+      property="og:description"
+      content="Closing CTA and footer section for Shipcraft, an app builder that keeps canvas, code, and native surfaces in sync."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0d0d;
+        --surface-1: #131110;
+        --surface-2: #191512;
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-amber: rgba(240, 162, 76, 0.3);
+        --text-white: #ffffff;
+        --text-light: #adadad;
+        --text-mid: #7d7d7d;
+        --text-dim: #717171;
+        --amber: #f0a24c;
+        --peach: #f4a98c;
+        --lilac: #c7a6f5;
+        --teal: #7ad2c8;
+        --social: #e0a165;
+        --wordmark: #5a3418;
+        --pill-bg: #1d1510;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--text-white);
+        font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------------------------------------------------------
+         Top Navigation Bar (3-zone contract)
+         --------------------------------------------------------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(13, 13, 13, 0.84);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .header-inner {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .header-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .header-brand svg {
+        width: 19px;
+        height: 21px;
+        display: block;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .header-nav a {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--text-light);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 160ms var(--ease-out-expo);
+      }
+
+      .header-nav a:hover {
+        color: var(--text-white);
+      }
+
+      .header-nav a:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      /* Shared glossy amber-glass button */
+      .glass-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        cursor: pointer;
+        color: #ffffff;
+        font-weight: 500;
+        line-height: 1.1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        background: linear-gradient(155deg, #2c241d 0%, #523b25 48%, #7a5832 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          inset 0 -1px 2px rgba(240, 162, 76, 0.45),
+          0 0 26px rgba(240, 162, 76, 0.22),
+          0 8px 20px rgba(0, 0, 0, 0.54);
+        transition:
+          transform 180ms var(--ease-out-expo),
+          box-shadow 180ms var(--ease-out-expo),
+          filter 180ms var(--ease-out-expo);
+      }
+
+      .glass-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.72) 0%,
+          rgba(240, 162, 76, 0.52) 35%,
+          rgba(240, 162, 76, 0.16) 66%,
+          rgba(255, 232, 200, 0.58) 100%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .glass-btn::after {
+        content: '';
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        top: 1px;
+        height: 44%;
+        border-radius: inherit;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        pointer-events: none;
+      }
+
+      .glass-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.44),
+          inset 0 -1px 3px rgba(240, 162, 76, 0.58),
+          0 0 34px rgba(240, 162, 76, 0.34),
+          0 10px 24px rgba(0, 0, 0, 0.64);
+      }
+
+      .glass-btn:active {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .glass-btn:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+      }
+
+      .header-cta {
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13.5px;
+      }
+
+      /* ---------------------------------------------------------
+         Hero Section (Exact Ship Your Idea + Tilted Amber Editor)
+         --------------------------------------------------------- */
+      .hero-section {
+        position: relative;
+        width: 100%;
+        min-height: clamp(540px, 48vw, 680px);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background-color: var(--bg);
+      }
+
+      .hero-ambient-glow {
+        position: absolute;
+        top: -60px;
+        right: -40px;
+        width: 68%;
+        height: 115%;
+        background: radial-gradient(
+          ellipse 60% 56% at 70% 42%,
+          rgba(240, 162, 76, 0.14) 0%,
+          rgba(122, 88, 50, 0.06) 44%,
+          rgba(13, 13, 13, 0) 76%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        padding-top: 64px;
+        padding-bottom: 72px;
+      }
+
+      .hero-copy {
+        max-width: 500px;
+      }
+
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background-color: var(--pill-bg);
+        border: 1px solid rgba(240, 162, 76, 0.34);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 224, 184, 0.14),
+          0 0 24px rgba(240, 162, 76, 0.08);
+        color: var(--amber);
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0.005em;
+        opacity: 0;
+        animation: fadeSlideUp 0.58s var(--ease-out-expo) 0.08s forwards;
+      }
+
+      .hero-pill svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .hero-headline {
+        margin-top: 22px;
+        font-size: clamp(2.85rem, 5vw, 4.35rem);
+        font-weight: 500;
+        line-height: 1.04;
+        letter-spacing: -0.034em;
+        color: var(--text-white);
+        text-wrap: balance;
+      }
+
+      .headline-line-mask {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 6px;
+        margin-bottom: -6px;
+      }
+
+      .headline-line {
+        display: block;
+        opacity: 0;
+        transform: translateY(105%);
+        animation: lineRise 0.68s var(--ease-out-expo) forwards;
+      }
+
+      .headline-line--1 {
+        animation-delay: 0.18s;
+      }
+
+      .headline-line--2 {
+        animation-delay: 0.29s;
+      }
+
+      .hero-body {
+        margin-top: 22px;
+        max-width: 440px;
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.54;
+        color: var(--text-light);
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeSlideUp 0.62s var(--ease-out-expo) 0.42s forwards;
+      }
+
+      .hero-cta-wrap {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeSlideUp 0.62s var(--ease-out-expo) 0.52s forwards;
+      }
+
+      .hero-cta-btn {
+        padding: 15px 32px;
+        border-radius: 14px;
+        font-size: 16px;
+      }
+
+      .hero-editor-wrap {
+        position: absolute;
+        top: -10px;
+        right: -56px;
+        width: clamp(540px, 60vw, 910px);
+        aspect-ratio: 912 / 700;
+        z-index: 3;
+        pointer-events: none;
+        transform-origin: 72% 45%;
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-6deg) rotateX(3.5deg) scale(0.92) translateX(28px);
+        animation: editorEnter 0.88s var(--ease-out-expo) 0.42s forwards;
+      }
+
+      .hero-editor-img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /* ---------------------------------------------------------
+         Shared Section Framing
+         --------------------------------------------------------- */
+      .landing-section {
+        padding: 88px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .section-intro {
+        max-width: 660px;
+      }
+
+      .section-kicker {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--amber);
+      }
+
+      .section-heading {
+        margin-top: 10px;
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.028em;
+        color: var(--text-white);
+        text-wrap: balance;
+      }
+
+      .section-lead {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.58;
+        color: var(--text-light);
+      }
+
+      /* ---------------------------------------------------------
+         Social Proof (Teams, Metrics & Testimonials)
+         --------------------------------------------------------- */
+      .proof-section {
+        padding: 64px 0 88px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .proof-caption {
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--text-mid);
+      }
+
+      .logo-strip {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        align-items: center;
+      }
+
+      .studio-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 10px;
+        color: var(--text-light);
+        opacity: 0.78;
+        transition: opacity 160ms ease;
+      }
+
+      .studio-mark:hover {
+        opacity: 1;
+      }
+
+      .studio-mark svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: var(--amber);
+      }
+
+      .studio-mark span {
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+
+      .metrics-strip {
+        margin-top: 52px;
+        padding-top: 48px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .metric-block {
+        padding: 4px 0;
+      }
+
+      .metric-value {
+        font-size: clamp(1.9rem, 3vw, 2.45rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: var(--text-white);
+      }
+
+      .metric-label {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.48;
+        color: var(--text-mid);
+      }
+
+      .testimonials-grid {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .testimonial-card {
+        padding: 28px;
+        border-radius: 16px;
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .testimonial-quote {
+        font-size: 16px;
+        line-height: 1.58;
+        color: var(--text-white);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--text-mid);
+      }
+
+      .testimonial-name {
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .testimonial-outcome {
+        color: var(--amber);
+        font-weight: 500;
+      }
+
+      /* ---------------------------------------------------------
+         Problem Statement
+         --------------------------------------------------------- */
+      .problem-grid {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .problem-item {
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .problem-num {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--amber);
+      }
+
+      .problem-title {
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--text-white);
+      }
+
+      .problem-desc {
+        margin-top: 10px;
+        font-size: 14.5px;
+        line-height: 1.58;
+        color: var(--text-light);
+      }
+
+      .problem-cost {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--text-mid);
+      }
+
+      /* ---------------------------------------------------------
+         Solution / Value (Interactive Studio + Bento Grid)
+         --------------------------------------------------------- */
+      .workbench-shell {
+        margin-top: 40px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(28, 23, 19, 0.88) 0%, rgba(16, 15, 14, 0.96) 100%);
+        border: 1px solid rgba(240, 162, 76, 0.24);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 224, 186, 0.16),
+          0 24px 70px rgba(0, 0, 0, 0.65),
+          0 0 50px rgba(240, 162, 76, 0.08);
+        overflow: hidden;
+      }
+
+      .workbench-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.02);
+        flex-wrap: wrap;
+      }
+
+      .workbench-tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .workbench-tab {
+        padding: 7px 14px;
+        border-radius: 7px;
+        border: none;
+        background: transparent;
+        color: var(--text-mid);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 160ms var(--ease-out-expo);
+      }
+
+      .workbench-tab[aria-selected='true'] {
+        background: rgba(240, 162, 76, 0.16);
+        color: var(--amber);
+        box-shadow: inset 0 0 0 1px rgba(240, 162, 76, 0.34);
+      }
+
+      .workbench-tab:hover:not([aria-selected='true']) {
+        color: var(--text-white);
+      }
+
+      .workbench-surface-switch {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .surface-btn {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text-light);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 160ms var(--ease-out-expo);
+      }
+
+      .surface-btn[aria-pressed='true'] {
+        border-color: rgba(240, 162, 76, 0.45);
+        color: var(--text-white);
+        background: rgba(240, 162, 76, 0.12);
+      }
+
+      .workbench-panes {
+        display: grid;
+        grid-template-columns: 230px minmax(280px, 1fr) 390px;
+        min-height: 390px;
+      }
+
+      .pane-tree {
+        padding: 18px 14px;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(12, 11, 10, 0.55);
+      }
+
+      .pane-label {
+        padding: 0 10px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-dim);
+      }
+
+      .tree-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .tree-item {
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--text-light);
+        font-size: 13px;
+        font-weight: 400;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .tree-item.is-nested {
+        padding-left: 24px;
+      }
+
+      .tree-item.is-active {
+        background: rgba(240, 162, 76, 0.14);
+        color: var(--amber);
+        box-shadow: inset 0 0 0 1px rgba(240, 162, 76, 0.28);
+        font-weight: 500;
+      }
+
+      .tree-item:hover:not(.is-active) {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-white);
+      }
+
+      .tree-kind {
+        font-size: 11.5px;
+        color: var(--text-dim);
+      }
+
+      .pane-preview {
+        padding: 28px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(circle at 50% 35%, rgba(240, 162, 76, 0.08), transparent 65%),
+          #0f0e0d;
+      }
+
+      .device-frame {
+        width: 100%;
+        max-width: 280px;
+        border-radius: 28px;
+        padding: 18px;
+        background: #171412;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65);
+        transition: max-width 220ms var(--ease-out-expo), border-radius 220ms var(--ease-out-expo);
+      }
+
+      .device-frame.is-web {
+        max-width: 420px;
+        border-radius: 14px;
+      }
+
+      .device-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-mid);
+      }
+
+      .device-screen-title {
+        margin-top: 16px;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--text-white);
+      }
+
+      .device-screen-sub {
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--text-light);
+      }
+
+      .device-cards {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .device-mini-card {
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .device-mini-card.is-highlighted {
+        border-color: rgba(240, 162, 76, 0.45);
+        background: rgba(240, 162, 76, 0.08);
+      }
+
+      .device-mini-val {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--text-white);
+      }
+
+      .device-mini-label {
+        margin-top: 2px;
+        font-size: 11.5px;
+        color: var(--text-mid);
+      }
+
+      .device-cta-bar {
+        margin-top: 14px;
+        padding: 11px 14px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #f0a24c 0%, #c67b32 100%);
+        color: #160f08;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .pane-code {
+        padding: 18px 20px;
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(11, 10, 10, 0.72);
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 12.5px;
+        line-height: 1.7;
+        overflow-x: auto;
+      }
+
+      .code-line {
+        display: flex;
+        gap: 14px;
+        white-space: pre;
+      }
+
+      .code-ln {
+        color: #4f4a45;
+        user-select: none;
+        min-width: 18px;
+        text-align: right;
+      }
+
+      .tok-kw {
+        color: var(--lilac);
+      }
+      .tok-fn {
+        color: var(--amber);
+      }
+      .tok-str {
+        color: var(--teal);
+      }
+      .tok-prop {
+        color: var(--peach);
+      }
+      .tok-punc {
+        color: #8f8880;
+      }
+
+      .bento-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .bento-card {
+        padding: 28px;
+        border-radius: 16px;
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        transition: border-color 180ms var(--ease-out-expo);
+      }
+
+      .bento-card:hover {
+        border-color: rgba(240, 162, 76, 0.28);
+      }
+
+      .bento-card--wide {
+        grid-column: span 2;
+      }
+
+      .bento-num {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--amber);
+      }
+
+      .bento-title {
+        margin-top: 8px;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--text-white);
+      }
+
+      .bento-desc {
+        margin-top: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--text-light);
+      }
+
+      .bento-visual {
+        padding: 16px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.34);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .sync-demo-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .sync-slider-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--text-light);
+      }
+
+      .sync-slider {
+        accent-color: var(--amber);
+        cursor: pointer;
+      }
+
+      .sync-token-readout {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12.5px;
+        color: var(--teal);
+      }
+
+      .target-list-visual {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .target-output-card {
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .target-output-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-white);
+      }
+
+      .target-output-code {
+        margin-top: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--peach);
+      }
+
+      /* ---------------------------------------------------------
+         How It Works (Interactive Stepper)
+         --------------------------------------------------------- */
+      .workflow-layout {
+        margin-top: 44px;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .workflow-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .workflow-step-btn {
+        width: 100%;
+        text-align: left;
+        padding: 22px 24px;
+        border-radius: 14px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-1);
+        cursor: pointer;
+        transition:
+          border-color 180ms var(--ease-out-expo),
+          background-color 180ms var(--ease-out-expo);
+      }
+
+      .workflow-step-btn[aria-selected='true'] {
+        background: var(--surface-2);
+        border-color: rgba(240, 162, 76, 0.42);
+      }
+
+      .workflow-step-btn:hover:not([aria-selected='true']) {
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .workflow-step-num {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--amber);
+      }
+
+      .workflow-step-title {
+        margin-top: 6px;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--text-white);
+      }
+
+      .workflow-step-desc {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-light);
+      }
+
+      .workflow-stage {
+        padding: 28px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, #171310 0%, #100f0e 100%);
+        border: 1px solid rgba(240, 162, 76, 0.22);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .workflow-stage-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--amber);
+      }
+
+      .workflow-stage-headline {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--text-white);
+      }
+
+      .workflow-stage-copy {
+        margin-top: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--text-light);
+      }
+
+      .workflow-code-box {
+        padding: 18px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.44);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--text-light);
+        white-space: pre-wrap;
+      }
+
+      /* ---------------------------------------------------------
+         Pricing Section
+         --------------------------------------------------------- */
+      .pricing-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .billing-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 10px;
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .billing-btn {
+        padding: 8px 14px;
+        border-radius: 7px;
+        border: none;
+        background: transparent;
+        color: var(--text-mid);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .billing-btn[aria-pressed='true'] {
+        background: rgba(240, 162, 76, 0.16);
+        color: var(--amber);
+      }
+
+      .pricing-grid {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .plan-card {
+        padding: 28px;
+        border-radius: 16px;
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .plan-card--featured {
+        background: linear-gradient(175deg, #1b1510 0%, #12100e 100%);
+        border-color: rgba(240, 162, 76, 0.4);
+      }
+
+      .plan-name {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-white);
+      }
+
+      .plan-price-row {
+        margin-top: 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .plan-price {
+        font-size: 36px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: var(--text-white);
+      }
+
+      .plan-cadence {
+        font-size: 13.5px;
+        color: var(--text-mid);
+      }
+
+      .plan-summary {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-light);
+      }
+
+      .plan-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .plan-list li {
+        font-size: 13.5px;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .plan-check {
+        width: 15px;
+        height: 15px;
+        color: var(--amber);
+        flex-shrink: 0;
+      }
+
+      .plan-btn {
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-white);
+        transition: all 160ms var(--ease-out-expo);
+      }
+
+      .plan-btn:hover {
+        border-color: rgba(240, 162, 76, 0.45);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .plan-btn--primary {
+        border: none;
+      }
+
+      /* ---------------------------------------------------------
+         FAQ Accordion
+         --------------------------------------------------------- */
+      .faq-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.35fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .faq-list {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .faq-trigger {
+        width: 100%;
+        padding: 22px 0;
+        border: none;
+        background: transparent;
+        color: var(--text-white);
+        font-size: 16.5px;
+        font-weight: 500;
+        line-height: 1.4;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: color 150ms ease;
+      }
+
+      .faq-trigger:hover {
+        color: var(--amber);
+      }
+
+      .faq-trigger:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .faq-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: var(--amber);
+        transition: transform 200ms var(--ease-out-expo);
+      }
+
+      .faq-trigger[aria-expanded='true'] .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      .faq-panel {
+        display: none;
+        padding-bottom: 22px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text-light);
+        max-width: 640px;
+      }
+
+      .faq-item.is-open .faq-panel {
+        display: block;
+      }
+
+      /* ---------------------------------------------------------
+         Closing CTA & Footer Section (Hands + Sinking Wordmark)
+         --------------------------------------------------------- */
+      .closing-section {
+        position: relative;
+        width: 100%;
+        background-color: var(--bg);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+      }
+
+      .closing-cta-band {
+        position: relative;
+        z-index: 4;
+        padding: 96px 0 72px;
+        text-align: center;
+      }
+
+      .closing-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 720px;
+        height: 360px;
+        background: radial-gradient(
+          ellipse 60% 58% at 50% 35%,
+          rgba(240, 162, 76, 0.12) 0%,
+          rgba(122, 88, 50, 0.04) 48%,
+          rgba(13, 13, 13, 0) 76%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .closing-cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .closing-headline {
+        margin-top: 16px;
+        font-size: clamp(2.15rem, 4vw, 3.35rem);
+        font-weight: 500;
+        line-height: 1.06;
+        letter-spacing: -0.032em;
+        color: var(--text-white);
+        text-wrap: balance;
+      }
+
+      .closing-body {
+        margin: 16px auto 0;
+        max-width: 480px;
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--text-light);
+      }
+
+      .closing-actions {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Four-Part Footer */
+      .footer-wrap {
+        position: relative;
+        z-index: 5;
+        padding-top: 48px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 0.72fr 0.78fr 0.88fr 1.4fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .brand-sail {
+        width: 21px;
+        height: 23px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .brand-name {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        color: var(--text-white);
+      }
+
+      .brand-blurb {
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-light);
+      }
+
+      .social-row {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-left: -6px;
+        border-radius: 8px;
+        color: var(--social);
+        transition:
+          color 160ms var(--ease-out-expo),
+          transform 160ms var(--ease-out-expo);
+      }
+
+      .social-link:hover {
+        color: var(--amber);
+        transform: translateY(-1px);
+      }
+
+      .social-link:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+      }
+
+      .social-link svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+      }
+
+      .footer-heading {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--text-white);
+        margin-bottom: 14px;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-link {
+        display: inline-block;
+        font-size: 13.5px;
+        line-height: 1.35;
+        color: var(--text-mid);
+        transition: color 150ms var(--ease-out-expo);
+        white-space: nowrap;
+      }
+
+      .footer-link:hover {
+        color: var(--text-white);
+      }
+
+      .footer-link:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .newsletter-field {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 4px 4px 4px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition:
+          border-color 160ms var(--ease-out-expo),
+          box-shadow 160ms var(--ease-out-expo);
+      }
+
+      .newsletter-field:focus-within {
+        border-color: rgba(240, 162, 76, 0.55);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          0 0 0 2px rgba(240, 162, 76, 0.14);
+      }
+
+      .newsletter-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        color: var(--text-white);
+        font-size: 13.5px;
+        font-weight: 400;
+        outline: none;
+      }
+
+      .newsletter-input::placeholder {
+        color: var(--text-dim);
+      }
+
+      .newsletter-submit {
+        position: relative;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #1c130b;
+        background: linear-gradient(150deg, #f1caa0 0%, #c68f56 44%, #6a4726 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 244, 230, 0.72),
+          inset 0 -1px 1px rgba(45, 27, 12, 0.55),
+          0 2px 8px rgba(0, 0, 0, 0.45);
+        transition:
+          transform 160ms var(--ease-out-expo),
+          filter 160ms var(--ease-out-expo);
+      }
+
+      .newsletter-submit:hover {
+        filter: brightness(1.08);
+        transform: translateY(-0.5px);
+      }
+
+      .newsletter-submit:active {
+        transform: scale(0.95);
+      }
+
+      .newsletter-submit:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+      }
+
+      .newsletter-submit svg {
+        width: 15px;
+        height: 15px;
+        display: block;
+      }
+
+      .newsletter-caption {
+        margin-top: 10px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: var(--text-dim);
+        transition: color 160ms ease;
+      }
+
+      .newsletter-caption.is-success {
+        color: var(--amber);
+      }
+
+      .newsletter-caption.is-error {
+        color: #f28b73;
+      }
+
+      /* Bottom Stage: Marble Hands, Copyright & Sinking Wordmark */
+      .bottom-stage {
+        position: relative;
+        width: 100%;
+        padding-top: clamp(120px, 16vw, 240px);
+        padding-bottom: clamp(46px, 5.5vw, 84px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+
+      .ambient-bottom-glow {
+        position: absolute;
+        left: 50%;
+        bottom: 40px;
+        transform: translateX(-50%);
+        width: min(820px, 90vw);
+        height: 260px;
+        background: radial-gradient(
+          ellipse 60% 60% at 50% 62%,
+          rgba(240, 162, 76, 0.08) 0%,
+          rgba(90, 52, 24, 0.04) 48%,
+          rgba(13, 13, 13, 0) 78%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .marble-hand {
+        position: absolute;
+        height: auto;
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+        z-index: 3;
+        opacity: 0;
+      }
+
+      .marble-hand--left {
+        left: -1vw;
+        bottom: clamp(42px, 8vw, 120px);
+        width: clamp(148px, 35vw, 510px);
+        aspect-ratio: 582 / 290;
+        transform: translateX(-24px);
+      }
+
+      .marble-hand--right {
+        right: -1vw;
+        bottom: clamp(34px, 7vw, 102px);
+        width: clamp(142px, 33.5vw, 488px);
+        aspect-ratio: 558 / 328;
+        transform: translateX(24px);
+      }
+
+      .copyright-lockup {
+        position: relative;
+        z-index: 4;
+        text-align: center;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--text-dim);
+        margin-bottom: clamp(40px, 6.2vw, 94px);
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .copyright-lockup .copyright-brand {
+        display: block;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .copyright-lockup .copyright-tagline {
+        display: block;
+      }
+
+      .giant-wordmark {
+        position: relative;
+        z-index: 1;
+        font-size: 20.6vw;
+        font-weight: 200;
+        line-height: 0.82;
+        letter-spacing: -0.036em;
+        color: var(--wordmark);
+        white-space: nowrap;
+        user-select: none;
+        margin-bottom: calc(-1 * clamp(32px, 5.4vw, 84px));
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      .closing-section.is-in-view .marble-hand--left {
+        animation: handSlideLeft 0.9s var(--ease-out-expo) 0.12s forwards;
+      }
+
+      .closing-section.is-in-view .marble-hand--right {
+        animation: handSlideRight 0.9s var(--ease-out-expo) 0.12s forwards;
+      }
+
+      .closing-section.is-in-view .copyright-lockup {
+        animation: fadeSlideUp 0.72s var(--ease-out-expo) 0.24s forwards;
+      }
+
+      .closing-section.is-in-view .giant-wordmark {
+        animation: fadeSlideUp 0.9s var(--ease-out-expo) 0.2s forwards;
+      }
+
+      /* ---------------------------------------------------------
+         Keyframes
+         --------------------------------------------------------- */
+      @keyframes fadeSlideUp {
+        0% {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes lineRise {
+        0% {
+          opacity: 0;
+          transform: translateY(105%);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes editorEnter {
+        0% {
+          opacity: 0;
+          transform: perspective(1200px) rotateY(-6deg) rotateX(3.5deg) scale(0.92) translateX(28px);
+        }
+        100% {
+          opacity: 1;
+          transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1) translateX(0);
+        }
+      }
+
+      @keyframes handSlideLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-24px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes handSlideRight {
+        0% {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         Interactive Quick-Start Dialog & Toast
+         --------------------------------------------------------- */
+      dialog.shipcraft-dialog {
+        margin: auto;
+        width: min(460px, calc(100vw - 32px));
+        border-radius: 16px;
+        border: 1px solid rgba(240, 162, 76, 0.28);
+        background: linear-gradient(180deg, #171310 0%, #0f0e0d 100%);
+        color: var(--text-white);
+        padding: 24px;
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.78),
+          0 0 40px rgba(240, 162, 76, 0.12);
+      }
+
+      dialog.shipcraft-dialog::backdrop {
+        background: rgba(5, 5, 5, 0.72);
+        backdrop-filter: blur(6px);
+      }
+
+      .dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dialog-title {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .dialog-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-light);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .dialog-close:hover {
+        color: var(--text-white);
+        border-color: rgba(240, 162, 76, 0.45);
+      }
+
+      .dialog-subtitle {
+        margin-top: 6px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--text-light);
+      }
+
+      .dialog-textarea {
+        margin-top: 16px;
+        width: 100%;
+        min-height: 88px;
+        resize: vertical;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-white);
+        font-size: 14px;
+        line-height: 1.5;
+        outline: none;
+      }
+
+      .dialog-textarea:focus {
+        border-color: rgba(240, 162, 76, 0.6);
+      }
+
+      .dialog-targets {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .target-toggle {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-light);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+
+      .target-toggle[aria-pressed='true'] {
+        border-color: rgba(240, 162, 76, 0.55);
+        background: rgba(240, 162, 76, 0.14);
+        color: var(--amber);
+      }
+
+      .dialog-footer {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dialog-status {
+        font-size: 12.5px;
+        color: var(--amber);
+        min-height: 18px;
+      }
+
+      .dialog-submit {
+        padding: 10px 18px;
+        border-radius: 9px;
+        border: 1px solid rgba(240, 162, 76, 0.45);
+        background: linear-gradient(155deg, #2c241d 0%, #523b25 48%, #7a5832 100%);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .dialog-submit:hover {
+        filter: brightness(1.08);
+      }
+
+      .toast-notice {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 40;
+        max-width: 340px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: rgba(24, 19, 15, 0.94);
+        border: 1px solid rgba(240, 162, 76, 0.32);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        color: var(--text-white);
+        font-size: 13px;
+        line-height: 1.45;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 200ms ease, transform 200ms var(--ease-out-expo);
+      }
+
+      .toast-notice.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .toast-title {
+        color: var(--amber);
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      /* ---------------------------------------------------------
+         Responsive Rules
+         --------------------------------------------------------- */
+      @media (max-width: 1040px) {
+        .workbench-panes {
+          grid-template-columns: 200px 1fr;
+        }
+        .pane-code {
+          grid-column: span 2;
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .logo-strip {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .problem-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .bento-card--wide {
+          grid-column: span 2;
+        }
+        .workflow-layout {
+          grid-template-columns: 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 520px;
+        }
+        .faq-layout {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .footer-grid {
+          grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        }
+        .footer-col--newsletter {
+          grid-column: span 2;
+          max-width: 380px;
+        }
+      }
+
+      @media (max-width: 899px) {
+        .container {
+          padding: 0 20px;
+        }
+        .header-nav {
+          display: none;
+        }
+
+        /* Hero < 900px: single column with editor below CTA */
+        .hero-section {
+          display: block;
+          min-height: 0;
+          padding-top: 52px;
+          padding-bottom: 24px;
+        }
+
+        .hero-inner {
+          padding-top: 0;
+          padding-bottom: 0;
+        }
+
+        .hero-copy {
+          max-width: 560px;
+        }
+
+        .hero-editor-wrap {
+          position: relative;
+          top: auto;
+          right: auto;
+          width: min(106%, 580px);
+          margin: 28px auto 0;
+          transform-origin: center center;
+        }
+
+        .workbench-panes {
+          grid-template-columns: 1fr;
+        }
+        .pane-tree {
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .pane-code {
+          grid-column: auto;
+        }
+        .metrics-strip {
+          grid-template-columns: 1fr 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .bento-card--wide {
+          grid-column: auto;
+        }
+        .target-list-visual {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 32px 28px;
+        }
+        .footer-col--brand {
+          flex: 1 1 100%;
+        }
+        .footer-col--product,
+        .footer-col--resources,
+        .footer-col--company {
+          flex: 1 1 120px;
+        }
+        .footer-col--newsletter {
+          flex: 1 1 280px;
+          max-width: 360px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .logo-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metrics-strip {
+          grid-template-columns: 1fr;
+        }
+        .bottom-stage {
+          padding-top: 12px;
+          padding-bottom: 54px;
+        }
+        .copyright-lockup {
+          margin-bottom: 120px;
+        }
+        .marble-hand--left {
+          bottom: 42px;
+          width: 44vw;
+        }
+        .marble-hand--right {
+          bottom: 36px;
+          width: 42vw;
+        }
+        .giant-wordmark {
+          margin-bottom: -44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar (3-zone contract) -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="header-brand">
+          <svg viewBox="0 0 20 22" fill="none" aria-hidden="true">
+            <path d="M11.2 1.8C11.2 1.8 17.5 6.8 17.5 14.2C14.7 13.7 12.6 13.9 11.2 14.6V1.8Z" fill="#F0A24C" />
+            <path d="M9.6 5.4C9.6 5.4 4.1 9.5 3.6 15.1C5.9 14.5 7.9 14.6 9.6 15.2V5.4Z" fill="#F0A24C" opacity="0.72" />
+            <path d="M2.2 16.9C6.8 18.7 13.2 18.7 18.2 16.5C15.9 19.3 12.2 20.5 9.8 20.5C6.8 20.5 3.9 19.1 2.2 16.9Z" fill="#E0A165" />
+          </svg>
+          <span>shipcraft</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#proof">Proof</a>
+          <a href="#problem">Problem</a>
+          <a href="#features">Solution</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="glass-btn header-cta" data-open-start="General">Start building</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero Section (Ship Your Idea + Tilted Amber Editor) -->
+      <section class="hero-section" aria-label="Hero">
+        <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 1.25L9.52 5.65L13.75 7.25L9.52 8.85L8 13.25L6.48 8.85L2.25 7.25L6.48 5.65L8 1.25Z"
+                  fill="#F0A24C"
+                />
+                <path
+                  d="M13 1.75L13.55 3.2L15 3.75L13.55 4.3L13 5.75L12.45 4.3L11 3.75L12.45 3.2L13 1.75Z"
+                  fill="#F0A24C"
+                  opacity="0.85"
+                />
+              </svg>
+              <span>Ship Your Idea</span>
+            </div>
+
+            <h1 class="hero-headline">
+              <span class="headline-line-mask">
+                <span class="headline-line headline-line--1">Your next app</span>
+              </span>
+              <span class="headline-line-mask">
+                <span class="headline-line headline-line--2">starts now.</span>
+              </span>
+            </h1>
+
+            <p class="hero-body">
+              Describe it, shape it in the canvas or code, ship it to the App Store, Play Store, or web. No install, no credit card.
+            </p>
+
+            <div class="hero-cta-wrap">
+              <button type="button" class="glass-btn hero-cta-btn" data-open-start="Hero CTA">Get started now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-editor-wrap" aria-hidden="true">
+          <img
+            class="hero-editor-img"
+            src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5bc1d856-0342-40d4-b7ca-c490ac20624a.png"
+            alt="Shipcraft visual widget tree and code editor"
+            width="912"
+            height="700"
+          />
+        </div>
+      </section>
+
+      <!-- 2. Social Proof -->
+      <section class="proof-section" id="proof">
+        <div class="container">
+          <p class="proof-caption">Trusted by independent product studios and mobile engineering teams</p>
+
+          <div class="logo-strip" aria-label="Teams building with Shipcraft">
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="10,2 18,16 2,16"/></svg>
+              <span>Kestrel</span>
+            </div>
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M3 10H17"/></svg>
+              <span>Harborline</span>
+            </div>
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.5"/></svg>
+              <span>Sundial</span>
+            </div>
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15L10 4L16 15"/><path d="M6.5 11.5H13.5"/></svg>
+              <span>Fieldnote</span>
+            </div>
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7L10 3L17 7V13L10 17L3 13V7Z"/></svg>
+              <span>Caldera</span>
+            </div>
+            <div class="studio-mark">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5L10 15L16 5"/></svg>
+              <span>Vespera</span>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-block">
+              <div class="metric-value tabular">3 surfaces</div>
+              <div class="metric-label">App Store, Play Store, and web compiled from one workspace</div>
+            </div>
+            <div class="metric-block">
+              <div class="metric-value tabular">&lt; 40 ms</div>
+              <div class="metric-label">Incremental round-trip between visual canvas and code AST</div>
+            </div>
+            <div class="metric-block">
+              <div class="metric-value tabular">4.2× faster</div>
+              <div class="metric-label">Median sprint-to-store release speed reported across beta teams</div>
+            </div>
+            <div class="metric-block">
+              <div class="metric-value tabular">100%</div>
+              <div class="metric-label">Idiomatic source export with zero proprietary runtime lock-in</div>
+            </div>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                “We used to spend two weeks reconciling design specs against separate SwiftUI and Compose pull requests. With Shipcraft, our designer adjusts spacing on the canvas and engineering reviews one clean diff.”
+              </p>
+              <div class="testimonial-author">
+                <span><span class="testimonial-name">Maya Lindholm</span> · Head of Product, Harborline</span>
+                <span class="testimonial-outcome">Shipped v2.0 in 11 days</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                “Because Shipcraft outputs standard Swift, Kotlin, and TypeScript instead of a heavy wrapper, our cold-start times stayed under 350ms while cutting multi-platform maintenance in half.”
+              </p>
+              <div class="testimonial-author">
+                <span><span class="testimonial-name">Devon Takahashi</span> · Staff Mobile Engineer, Kestrel</span>
+                <span class="testimonial-outcome">48% fewer UI regressions</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Problem Statement -->
+      <section class="landing-section" id="problem">
+        <div class="container">
+          <div class="section-intro">
+            <p class="section-kicker">The bottleneck</p>
+            <h2 class="section-heading">Why shipping across platforms still feels broken</h2>
+            <p class="section-lead">
+              Most teams still maintain disconnected design files, separate native repositories, and fragile handoff docs for every release.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <div class="problem-item">
+              <div class="problem-num">01. Design handoff drift</div>
+              <h3 class="problem-title">Static mockups go stale on day one</h3>
+              <p class="problem-desc">
+                The moment a screen reaches engineering, spacing, edge states, and copy diverge from the design file. Reviewing builds turns into screenshot redlines.
+              </p>
+              <p class="problem-cost">Result: slow QA cycles and inconsistent polish.</p>
+            </div>
+
+            <div class="problem-item">
+              <div class="problem-num">02. Three parallel rewrites</div>
+              <h3 class="problem-title">One feature built three times</h3>
+              <p class="problem-desc">
+                Shipping a simple onboarding flow means repeating layout constraints, validation logic, and animations separately for iOS, Android, and web.
+              </p>
+              <p class="problem-cost">Result: small teams fall weeks behind roadmap.</p>
+            </div>
+
+            <div class="problem-item">
+              <div class="problem-num">03. Wrapper lock-in</div>
+              <h3 class="problem-title">Cross-platform bridges compromise feel</h3>
+              <p class="problem-desc">
+                Many hybrid builders wrap web views or custom engines that miss platform gestures, bloat bundle size, and lock you into proprietary hosting.
+              </p>
+              <p class="problem-cost">Result: painful rewrites once your product grows.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Solution / Value (Interactive Studio + Bento Grid) -->
+      <section class="landing-section" id="features">
+        <div class="container">
+          <div class="section-intro">
+            <p class="section-kicker">The solution</p>
+            <h2 class="section-heading">One synchronized source of truth from sketch to store</h2>
+            <p class="section-lead">
+              Edit visually in the canvas or directly in code—Shipcraft compiles both from the same typed widget tree and exports native apps for every surface.
+            </p>
+          </div>
+
+          <!-- Interactive Studio Preview -->
+          <div class="workbench-shell" aria-label="Interactive Shipcraft studio preview">
+            <div class="workbench-topbar">
+              <div class="workbench-tabs" role="tablist" aria-label="Sample screens">
+                <button type="button" class="workbench-tab" role="tab" aria-selected="true" data-screen="home">Home Screen</button>
+                <button type="button" class="workbench-tab" role="tab" aria-selected="false" data-screen="checkout">Checkout Flow</button>
+                <button type="button" class="workbench-tab" role="tab" aria-selected="false" data-screen="profile">Profile</button>
+              </div>
+              <div class="workbench-surface-switch" role="group" aria-label="Target device preview">
+                <button type="button" class="surface-btn" aria-pressed="true" data-device="mobile">iOS &amp; Android</button>
+                <button type="button" class="surface-btn" aria-pressed="false" data-device="web">Web</button>
+              </div>
+            </div>
+
+            <div class="workbench-panes">
+              <aside class="pane-tree" aria-label="Widget tree">
+                <div class="pane-label">Widget Tree</div>
+                <ul class="tree-list" id="workbenchTree"></ul>
+              </aside>
+
+              <div class="pane-preview">
+                <div class="device-frame" id="workbenchFrame">
+                  <div class="device-header">
+                    <span id="frameSurfaceLabel">iOS 19 · SwiftUI</span>
+                    <span class="tabular" id="frameLatency">14 ms</span>
+                  </div>
+                  <div class="device-screen-title" id="frameTitle">Daily Focus</div>
+                  <div class="device-screen-sub" id="frameSub">Synced across 3 surfaces</div>
+                  <div class="device-cards" id="frameCards"></div>
+                  <div class="device-cta-bar" id="frameCta">Start session</div>
+                </div>
+              </div>
+
+              <div class="pane-code" aria-label="Synchronized code editor">
+                <div class="pane-label" style="padding: 0 0 10px;">Code</div>
+                <div id="workbenchCode"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-card--wide">
+              <div>
+                <div class="bento-num">01. Bi-directional AST sync</div>
+                <h3 class="bento-title">Edit visually or in code without drift</h3>
+                <p class="bento-desc">
+                  Adjust layout tokens on the canvas and watch exact typed properties update live in your source file. Refactor code by hand and the canvas reflects it immediately.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <div class="sync-demo-row">
+                  <label class="sync-slider-wrap" for="radiusSlider">
+                    <span>Corner radius</span>
+                    <input id="radiusSlider" class="sync-slider" type="range" min="4" max="24" value="14" />
+                    <span class="tabular" id="radiusReadout">14px</span>
+                  </label>
+                  <div class="sync-token-readout" id="tokenCodeReadout">card.radius = 14.dp</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div>
+                <div class="bento-num">02. Zero bridge runtime</div>
+                <h3 class="bento-title">True native primitives</h3>
+                <p class="bento-desc">
+                  Compiles straight to SwiftUI views, Jetpack Compose composables, and clean TypeScript React modules.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <div class="sync-token-readout" style="color: var(--amber);">SwiftUI · Compose · React</div>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div>
+                <div class="bento-num">03. Instant hardware mirror</div>
+                <h3 class="bento-title">Preview on real devices</h3>
+                <p class="bento-desc">
+                  Stream layout and state updates directly to iPhone, Android, and desktop browsers with zero local Xcode or Android Studio setup.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <div class="sync-token-readout" style="color: var(--lilac);">live.shipcraft.example/focus</div>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--wide">
+              <div>
+                <div class="bento-num">04. Unified release pipeline</div>
+                <h3 class="bento-title">One build graph to every store</h3>
+                <p class="bento-desc">
+                  Sign binaries, frame store screenshots, and push coordinated releases to App Store Connect, Google Play Console, and global web edge nodes.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <div class="target-list-visual">
+                  <div class="target-output-card">
+                    <div class="target-output-name">App Store</div>
+                    <div class="target-output-code">IPA 14.8 MB · Signed</div>
+                  </div>
+                  <div class="target-output-card">
+                    <div class="target-output-name">Play Store</div>
+                    <div class="target-output-code">AAB 18.2 MB · Ready</div>
+                  </div>
+                  <div class="target-output-card">
+                    <div class="target-output-name">Web Edge</div>
+                    <div class="target-output-code">Bundle 42 KB · Live</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. How It Works -->
+      <section class="landing-section" id="how-it-works">
+        <div class="container">
+          <div class="section-intro">
+            <p class="section-kicker">How it works</p>
+            <h2 class="section-heading">From first prompt to store review in three steps</h2>
+            <p class="section-lead">
+              Start with natural language or a blank canvas, refine every component visually or in code, and ship directly to every platform.
+            </p>
+          </div>
+
+          <div class="workflow-layout">
+            <div class="workflow-steps" role="tablist" aria-label="Workflow steps">
+              <button type="button" class="workflow-step-btn" role="tab" aria-selected="true" data-step="0">
+                <div class="workflow-step-num">01. Describe or Sketch</div>
+                <div class="workflow-step-title">Generate a structured widget tree</div>
+                <div class="workflow-step-desc">
+                  Describe your flow or drop primitives directly on the canvas. Shipcraft scaffolds typed navigation, states, and responsive constraints.
+                </div>
+              </button>
+
+              <button type="button" class="workflow-step-btn" role="tab" aria-selected="false" data-step="1">
+                <div class="workflow-step-num">02. Refine Tree &amp; Bind Data</div>
+                <div class="workflow-step-title">Dial in tokens, motion, and APIs</div>
+                <div class="workflow-step-desc">
+                  Connect live REST or GraphQL schemas, inspect empty and error states, and tune spacing across mobile and web side by side.
+                </div>
+              </button>
+
+              <button type="button" class="workflow-step-btn" role="tab" aria-selected="false" data-step="2">
+                <div class="workflow-step-num">03. Ship to Every Surface</div>
+                <div class="workflow-step-title">Publish builds or export git commits</div>
+                <div class="workflow-step-desc">
+                  Trigger signed App Store and Play Store builds in the cloud or push idiomatic Swift, Kotlin, and TypeScript directly to your repository.
+                </div>
+              </button>
+            </div>
+
+            <div class="workflow-stage" id="workflowStage">
+              <div>
+                <div class="workflow-stage-label" id="wfLabel">Step 01 · Prompt &amp; Canvas</div>
+                <h3 class="workflow-stage-headline" id="wfHeadline">Structured widget trees from day one</h3>
+                <p class="workflow-stage-copy" id="wfCopy">
+                  Every generated view uses semantic layout primitives—never absolute pixel soup—so screens adapt naturally from compact phones to desktop monitors.
+                </p>
+              </div>
+              <pre class="workflow-code-box" id="wfCode">screen "Home Screen" {
+  header: GreetingBar(user.firstName)
+  grid(columns: adaptive(160)) {
+    MetricCard(title: "Focus", value: "4h 20m")
+    MetricCard(title: "Streak", value: "18 days")
+  }
+  action: PrimaryButton("Start session")
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Pricing (Additional Section) -->
+      <section class="landing-section" id="pricing">
+        <div class="container">
+          <div class="pricing-header">
+            <div class="section-intro">
+              <p class="section-kicker">Pricing</p>
+              <h2 class="section-heading">Start free, scale when you ship</h2>
+            </div>
+
+            <div class="billing-toggle" role="group" aria-label="Billing interval">
+              <button type="button" class="billing-btn" aria-pressed="true" data-billing="monthly">Monthly</button>
+              <button type="button" class="billing-btn" aria-pressed="false" data-billing="annual">Annual (Save 20%)</button>
+            </div>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="plan-card">
+              <div>
+                <h3 class="plan-name">Starter</h3>
+                <div class="plan-price-row">
+                  <span class="plan-price tabular" data-monthly="$0" data-annual="$0">$0</span>
+                  <span class="plan-cadence">/ month</span>
+                </div>
+                <p class="plan-summary">Everything needed to prototype and publish your first web or mobile build.</p>
+                <ul class="plan-list">
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Up to 3 active projects</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Bi-directional canvas and code</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Instant web preview links</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="plan-btn" data-open-start="Starter Plan">Start free</button>
+            </article>
+
+            <article class="plan-card plan-card--featured">
+              <div>
+                <h3 class="plan-name">Studio</h3>
+                <div class="plan-price-row">
+                  <span class="plan-price tabular" data-monthly="$29" data-annual="$23">$29</span>
+                  <span class="plan-cadence">/ month</span>
+                </div>
+                <p class="plan-summary">For builders shipping production apps to the App Store, Play Store, and web.</p>
+                <ul class="plan-list">
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Unlimited projects &amp; design tokens</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Automated App Store &amp; Play Store builds</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Full Swift, Kotlin, and React git sync</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="glass-btn plan-btn plan-btn--primary" data-open-start="Studio Plan">Get Studio</button>
+            </article>
+
+            <article class="plan-card">
+              <div>
+                <h3 class="plan-name">Team</h3>
+                <div class="plan-price-row">
+                  <span class="plan-price tabular" data-monthly="$79" data-annual="$63">$79</span>
+                  <span class="plan-cadence">/ seat / month</span>
+                </div>
+                <p class="plan-summary">Shared component registries, review branches, and dedicated build runners.</p>
+                <ul class="plan-list">
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Shared design systems &amp; permissions</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>Priority cloud build concurrency</span>
+                  </li>
+                  <li>
+                    <svg class="plan-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5L6.5 11.5L12.5 4.5"/></svg>
+                    <span>SAML SSO and audit logs</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="plan-btn" data-open-start="Team Plan">Contact sales</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="landing-section" id="faq">
+        <div class="container">
+          <div class="faq-layout">
+            <div class="section-intro">
+              <p class="section-kicker">FAQ</p>
+              <h2 class="section-heading">Questions builders ask before switching</h2>
+              <p class="section-lead">
+                Everything about code ownership, native compilation, and store publishing.
+              </p>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item is-open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>Do I own 100% of the exported code?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4V16M4 10H16"/></svg>
+                </button>
+                <div class="faq-panel">
+                  Yes. Every project exports standard SwiftUI, Jetpack Compose, and React/TypeScript files with zero proprietary runtime libraries. You can sync directly with your Git repository or eject at any time.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How does canvas-to-code sync avoid overwriting custom logic?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4V16M4 10H16"/></svg>
+                </button>
+                <div class="faq-panel">
+                  Shipcraft parses your actual syntax tree rather than regenerating whole files from scratch. Visual adjustments only patch the targeted layout or token properties while preserving your handlers, hooks, and business logic.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Do I need Xcode or Android Studio installed locally?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4V16M4 10H16"/></svg>
+                </button>
+                <div class="faq-panel">
+                  No local SDKs are required. You design, write code, and preview on real devices directly from your browser, and Shipcraft's cloud runners compile signed iOS and Android binaries for you.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can I publish directly to the App Store and Google Play?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4V16M4 10H16"/></svg>
+                </button>
+                <div class="faq-panel">
+                  Yes. Studio and Team plans connect to your App Store Connect and Google Play Console credentials to handle provisioning profiles, code signing, release notes, and store uploads in one workflow.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Is there a free plan without entering a credit card?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4V16M4 10H16"/></svg>
+                </button>
+                <div class="faq-panel">
+                  Yes. The Starter tier lets you create up to three active projects with full canvas-to-code editing and live web previews with no install and no credit card required.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Closing CTA & Footer -->
+    <section class="closing-section" id="closingSection" aria-label="Shipcraft closing call to action and footer">
+      <div class="closing-glow" aria-hidden="true"></div>
+
+      <div class="container closing-cta-band">
+        <div class="closing-cta-inner">
+          <p class="section-kicker">Ready to launch</p>
+          <h2 class="closing-headline">Build once. Ship to every surface.</h2>
+          <p class="closing-body">
+            Open your browser workspace and take your next app from visual layout to native App Store, Play Store, and web releases.
+          </p>
+          <div class="closing-actions">
+            <button type="button" class="glass-btn hero-cta-btn" data-open-start="Closing CTA">Start building free</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four-Part Footer -->
+      <div class="container footer-wrap">
+        <footer class="footer-grid">
+          <div class="footer-col--brand">
+            <a href="#top" class="brand-lockup">
+              <svg class="brand-sail" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                <path
+                  d="M11.2 1.8C11.2 1.8 17.5 6.8 17.5 14.2C14.7 13.7 12.6 13.9 11.2 14.6V1.8Z"
+                  fill="url(#sailMain)"
+                />
+                <path
+                  d="M9.6 5.4C9.6 5.4 4.1 9.5 3.6 15.1C5.9 14.5 7.9 14.6 9.6 15.2V5.4Z"
+                  fill="#F0A24C"
+                  opacity="0.72"
+                />
+                <path
+                  d="M2.2 16.9C6.8 18.7 13.2 18.7 18.2 16.5C15.9 19.3 12.2 20.5 9.8 20.5C6.8 20.5 3.9 19.1 2.2 16.9Z"
+                  fill="#E0A165"
+                />
+                <defs>
+                  <linearGradient id="sailMain" x1="11.2" y1="1.8" x2="17.5" y2="14.6" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFD09B" />
+                    <stop offset="1" stop-color="#F0A24C" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="brand-name">shipcraft</span>
+            </a>
+
+            <p class="brand-blurb">
+              Shipcraft keeps every surface in sync,<br />
+              so you never rebuild from scratch.
+            </p>
+
+            <div class="social-row" aria-label="Social links">
+              <a
+                href="#linkedin"
+                class="social-link"
+                aria-label="Shipcraft on LinkedIn"
+                data-info-title="LinkedIn"
+                data-info-body="Product releases and engineering notes from the Shipcraft team."
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
+                  <path d="M8 10.5V16.5" />
+                  <path d="M8 7.5V7.51" />
+                  <path d="M12 16.5V10.5" />
+                  <path d="M12 12.5C12 11.1 13.1 10.2 14.4 10.2C15.8 10.2 16.6 11.2 16.6 12.8V16.5" />
+                </svg>
+              </a>
+
+              <a
+                href="#instagram"
+                class="social-link"
+                aria-label="Shipcraft on Instagram"
+                data-info-title="Instagram"
+                data-info-body="Design reels, interface explorations, and community showcases."
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+
+              <a
+                href="#youtube"
+                class="social-link"
+                aria-label="Shipcraft on YouTube"
+                data-info-title="YouTube"
+                data-info-body="Walkthroughs on canvas-to-native workflows and deployment."
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4.5" width="20" height="15" rx="4.5" />
+                  <polygon points="10,9 15.8,12 10,15" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="footer-col--product" aria-label="Product">
+            <h3 class="footer-heading">Product</h3>
+            <ul class="footer-links">
+              <li><a href="#top" class="footer-link">Preview</a></li>
+              <li><a href="#features" class="footer-link">Features</a></li>
+              <li><a href="#how-it-works" class="footer-link">How it works</a></li>
+              <li><a href="#proof" class="footer-link">Developers</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col--resources" aria-label="Resources">
+            <h3 class="footer-heading">Resources</h3>
+            <ul class="footer-links">
+              <li><a href="#blog" class="footer-link" data-info-title="Blog" data-info-body="Essays on cross-platform architecture and tactile UI craft.">Blog</a></li>
+              <li><a href="#documentation" class="footer-link" data-info-title="Documentation" data-info-body="Guides for widget trees, state bindings, and store publishing.">Documentation</a></li>
+              <li><a href="#videos" class="footer-link" data-info-title="Videos" data-info-body="Short tutorials from blank prompt to App Store submission.">Videos</a></li>
+              <li><a href="#community" class="footer-link" data-info-title="Community" data-info-body="Join builders sharing templates, components, and launch stories.">Community</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col--company" aria-label="Company">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+              <li><a href="#contact" class="footer-link" data-info-title="Contact" data-info-body="Reach the team at hello@shipcraft.example.">Contact</a></li>
+              <li><a href="#privacy" class="footer-link" data-info-title="Privacy" data-info-body="Your projects stay private and exportable at any time.">Privacy</a></li>
+              <li><a href="#terms" class="footer-link" data-info-title="Terms of Service" data-info-body="Clear licensing: you own 100% of the apps and code you ship.">Terms of Service</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col--newsletter">
+            <h3 class="footer-heading">Subscribe to our newsletter</h3>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <div class="newsletter-field">
+                <input
+                  type="email"
+                  id="newsletterEmail"
+                  class="newsletter-input"
+                  placeholder="jane@shipcraft.example"
+                  aria-label="Email address"
+                  autocomplete="email"
+                />
+                <button type="submit" class="newsletter-submit" aria-label="Subscribe">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.5 8H12.5" />
+                    <path d="M8.5 4L12.5 8L8.5 12" />
+                  </svg>
+                </button>
+              </div>
+              <p class="newsletter-caption" id="newsletterStatus">Unsubscribe anytime</p>
+            </form>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Bottom: Marble Hands, Centered Copyright, & Sinking Wordmark -->
+      <div class="bottom-stage">
+        <div class="ambient-bottom-glow" aria-hidden="true"></div>
+
+        <img
+          class="marble-hand marble-hand--left"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4c029f38-d0a0-46d1-9ebc-3edcdaa11fc1.png"
+          alt="Sculpted white marble left hand with warm amber rim light"
+          width="582"
+          height="290"
+        />
+
+        <div class="copyright-lockup">
+          <span>©2026</span>
+          <span class="copyright-brand">Shipcraft</span>
+          <span class="copyright-tagline">Build a real app, fast.</span>
+        </div>
+
+        <img
+          class="marble-hand marble-hand--right"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7eba3f06-a99e-44b8-bd46-7ccfaf6b2363.png"
+          alt="Sculpted white marble right hand with warm amber rim light"
+          width="558"
+          height="328"
+        />
+
+        <div class="giant-wordmark" aria-hidden="true">Shipcraft</div>
+      </div>
+    </section>
+
+    <!-- Quick-start Workspace Dialog -->
+    <dialog class="shipcraft-dialog" id="startDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="dialogTitle">Start a Shipcraft project</h2>
+        <button type="button" class="dialog-close" id="closeStartDialog" aria-label="Close dialog">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" />
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-subtitle" id="dialogSubtitle">
+        Describe what you want to build and select your target surfaces. Canvas and code stay synced automatically.
+      </p>
+      <form id="startProjectForm">
+        <textarea
+          class="dialog-textarea"
+          id="projectPrompt"
+          placeholder="Example: A minimalist habit tracker with daily streaks, offline sync, and widgets..."
+        ></textarea>
+        <div class="dialog-targets" role="group" aria-label="Target platforms">
+          <button type="button" class="target-toggle" aria-pressed="true" data-target="App Store">App Store</button>
+          <button type="button" class="target-toggle" aria-pressed="true" data-target="Play Store">Play Store</button>
+          <button type="button" class="target-toggle" aria-pressed="true" data-target="Web">Web</button>
+        </div>
+        <div class="dialog-footer">
+          <span class="dialog-status" id="dialogStatus" aria-live="polite"></span>
+          <button type="submit" class="dialog-submit">Create workspace</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Non-blocking Info Toast -->
+    <div class="toast-notice" id="infoToast" role="status" aria-live="polite">
+      <div class="toast-title" id="toastTitle"></div>
+      <div id="toastBody"></div>
+    </div>
+
+    <script>
+      (function () {
+        /* 1. Trigger bottom hands & wordmark reveal on scroll */
+        var closingSection = document.getElementById('closingSection');
+        if (closingSection && typeof IntersectionObserver !== 'undefined') {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  closingSection.classList.add('is-in-view');
+                  io.disconnect();
+                }
+              });
+            },
+            { threshold: 0.08 }
+          );
+          io.observe(closingSection);
+        } else if (closingSection) {
+          closingSection.classList.add('is-in-view');
+        }
+
+        /* 2. Interactive Studio Workbench */
+        var SCREENS = {
+          home: {
+            title: 'Daily Focus',
+            sub: 'Synced across 3 surfaces',
+            cta: 'Start session',
+            latency: '14 ms',
+            cards: [
+              { val: '4h 20m', label: 'Deep work', highlight: true },
+              { val: '18 days', label: 'Streak', highlight: false }
+            ],
+            tree: [
+              { name: 'Home Screen', kind: 'View', nested: false, active: true },
+              { name: 'GreetingHeader', kind: 'Row', nested: true, active: false },
+              { name: 'FocusMetrics', kind: 'Grid', nested: true, active: false },
+              { name: 'SessionButton', kind: 'CTA', nested: true, active: false }
+            ],
+            code: [
+              '<span class="tok-kw">screen</span> <span class="tok-str">"Home Screen"</span> <span class="tok-punc">{</span>',
+              '  <span class="tok-fn">GreetingHeader</span><span class="tok-punc">(</span><span class="tok-prop">title</span><span class="tok-punc">:</span> <span class="tok-str">"Daily Focus"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-fn">FocusMetrics</span><span class="tok-punc">(</span><span class="tok-prop">columns</span><span class="tok-punc">:</span> <span class="tok-str">2</span><span class="tok-punc">)</span> <span class="tok-punc">{</span>',
+              '    <span class="tok-fn">Metric</span><span class="tok-punc">(</span><span class="tok-str">"4h 20m"</span><span class="tok-punc">,</span> <span class="tok-prop">tone</span><span class="tok-punc">:</span> <span class="tok-str">"amber"</span><span class="tok-punc">)</span>',
+              '    <span class="tok-fn">Metric</span><span class="tok-punc">(</span><span class="tok-str">"18 days"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-punc">}</span>',
+              '  <span class="tok-fn">SessionButton</span><span class="tok-punc">(</span><span class="tok-str">"Start session"</span><span class="tok-punc">)</span>',
+              '<span class="tok-punc">}</span>'
+            ]
+          },
+          checkout: {
+            title: 'Pro Annual Plan',
+            sub: 'Apple Pay & Google Pay ready',
+            cta: 'Confirm $23/mo',
+            latency: '18 ms',
+            cards: [
+              { val: '$276', label: 'Billed yearly', highlight: true },
+              { val: 'Save 20%', label: 'Studio tier', highlight: false }
+            ],
+            tree: [
+              { name: 'Checkout Flow', kind: 'View', nested: false, active: true },
+              { name: 'PlanSummary', kind: 'Card', nested: true, active: false },
+              { name: 'NativePaySheet', kind: 'Bridge', nested: true, active: false },
+              { name: 'ConfirmAction', kind: 'CTA', nested: true, active: false }
+            ],
+            code: [
+              '<span class="tok-kw">screen</span> <span class="tok-str">"Checkout Flow"</span> <span class="tok-punc">{</span>',
+              '  <span class="tok-fn">PlanSummary</span><span class="tok-punc">(</span><span class="tok-prop">tier</span><span class="tok-punc">:</span> <span class="tok-str">"Pro Annual"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-fn">NativePaySheet</span><span class="tok-punc">(</span><span class="tok-prop">currency</span><span class="tok-punc">:</span> <span class="tok-str">"USD"</span><span class="tok-punc">)</span> <span class="tok-punc">{</span>',
+              '    <span class="tok-fn">LineItem</span><span class="tok-punc">(</span><span class="tok-str">"$276 / yr"</span><span class="tok-punc">,</span> <span class="tok-prop">badge</span><span class="tok-punc">:</span> <span class="tok-str">"20% off"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-punc">}</span>',
+              '  <span class="tok-fn">ConfirmAction</span><span class="tok-punc">(</span><span class="tok-str">"Confirm $23/mo"</span><span class="tok-punc">)</span>',
+              '<span class="tok-punc">}</span>'
+            ]
+          },
+          profile: {
+            title: 'Jane Reyes',
+            sub: '24 builds shipped',
+            cta: 'Export repository',
+            latency: '12 ms',
+            cards: [
+              { val: '3 apps', label: 'Live in stores', highlight: true },
+              { val: '99.9%', label: 'Crash-free', highlight: false }
+            ],
+            tree: [
+              { name: 'Profile', kind: 'View', nested: false, active: true },
+              { name: 'AvatarBanner', kind: 'Stack', nested: true, active: false },
+              { name: 'ReleaseStats', kind: 'Grid', nested: true, active: false },
+              { name: 'ExportRepo', kind: 'CTA', nested: true, active: false }
+            ],
+            code: [
+              '<span class="tok-kw">screen</span> <span class="tok-str">"Profile"</span> <span class="tok-punc">{</span>',
+              '  <span class="tok-fn">AvatarBanner</span><span class="tok-punc">(</span><span class="tok-prop">name</span><span class="tok-punc">:</span> <span class="tok-str">"Jane Reyes"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-fn">ReleaseStats</span><span class="tok-punc">(</span><span class="tok-prop">columns</span><span class="tok-punc">:</span> <span class="tok-str">2</span><span class="tok-punc">)</span> <span class="tok-punc">{</span>',
+              '    <span class="tok-fn">Metric</span><span class="tok-punc">(</span><span class="tok-str">"3 apps"</span><span class="tok-punc">,</span> <span class="tok-prop">tone</span><span class="tok-punc">:</span> <span class="tok-str">"amber"</span><span class="tok-punc">)</span>',
+              '    <span class="tok-fn">Metric</span><span class="tok-punc">(</span><span class="tok-str">"99.9%"</span><span class="tok-punc">)</span>',
+              '  <span class="tok-punc">}</span>',
+              '  <span class="tok-fn">ExportRepo</span><span class="tok-punc">(</span><span class="tok-str">"Export repository"</span><span class="tok-punc">)</span>',
+              '<span class="tok-punc">}</span>'
+            ]
+          }
+        };
+
+        var currentScreenKey = 'home';
+        var currentDevice = 'mobile';
+        var treeContainer = document.getElementById('workbenchTree');
+        var codeContainer = document.getElementById('workbenchCode');
+        var frame = document.getElementById('workbenchFrame');
+        var frameSurfaceLabel = document.getElementById('frameSurfaceLabel');
+        var frameLatency = document.getElementById('frameLatency');
+        var frameTitle = document.getElementById('frameTitle');
+        var frameSub = document.getElementById('frameSub');
+        var frameCards = document.getElementById('frameCards');
+        var frameCta = document.getElementById('frameCta');
+
+        function renderWorkbench() {
+          var data = SCREENS[currentScreenKey];
+          if (!data || !treeContainer || !codeContainer) return;
+
+          treeContainer.innerHTML = '';
+          data.tree.forEach(function (node, idx) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tree-item' + (node.nested ? ' is-nested' : '') + (node.active ? ' is-active' : '');
+            btn.innerHTML = '<span>' + node.name + '</span><span class="tree-kind">' + node.kind + '</span>';
+            btn.addEventListener('click', function () {
+              data.tree.forEach(function (item, i) {
+                item.active = i === idx;
+              });
+              renderWorkbench();
+            });
+            li.appendChild(btn);
+            treeContainer.appendChild(li);
+          });
+
+          codeContainer.innerHTML = data.code
+            .map(function (html, i) {
+              return '<div class="code-line"><span class="code-ln">' + (i + 1) + '</span><span>' + html + '</span></div>';
+            })
+            .join('');
+
+          frameTitle.textContent = data.title;
+          frameSub.textContent = data.sub;
+          frameCta.textContent = data.cta;
+          frameLatency.textContent = data.latency;
+          frameSurfaceLabel.textContent = currentDevice === 'web' ? 'Web · React 19' : 'iOS 19 · SwiftUI';
+          frame.classList.toggle('is-web', currentDevice === 'web');
+
+          frameCards.innerHTML = data.cards
+            .map(function (c) {
+              return (
+                '<div class="device-mini-card' +
+                (c.highlight ? ' is-highlighted' : '') +
+                '"><div class="device-mini-val tabular">' +
+                c.val +
+                '</div><div class="device-mini-label">' +
+                c.label +
+                '</div></div>'
+              );
+            })
+            .join('');
+        }
+
+        document.querySelectorAll('.workbench-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            document.querySelectorAll('.workbench-tab').forEach(function (t) {
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.setAttribute('aria-selected', 'true');
+            currentScreenKey = tab.getAttribute('data-screen') || 'home';
+            renderWorkbench();
+          });
+        });
+
+        document.querySelectorAll('.surface-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.surface-btn').forEach(function (b) {
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            currentDevice = btn.getAttribute('data-device') || 'mobile';
+            renderWorkbench();
+          });
+        });
+
+        renderWorkbench();
+
+        /* 3. Bento Interactive Radius Sync */
+        var radiusSlider = document.getElementById('radiusSlider');
+        var radiusReadout = document.getElementById('radiusReadout');
+        var tokenCodeReadout = document.getElementById('tokenCodeReadout');
+        if (radiusSlider && radiusReadout && tokenCodeReadout) {
+          radiusSlider.addEventListener('input', function () {
+            var v = radiusSlider.value;
+            radiusReadout.textContent = v + 'px';
+            tokenCodeReadout.textContent = 'card.radius = ' + v + '.dp';
+          });
+        }
+
+        /* 4. Interactive Workflow Stepper */
+        var WORKFLOW_STEPS = [
+          {
+            label: 'Step 01 · Prompt & Canvas',
+            headline: 'Structured widget trees from day one',
+            copy: 'Every generated view uses semantic layout primitives—never absolute pixel soup—so screens adapt naturally from compact phones to desktop monitors.',
+            code: 'screen "Home Screen" {\n  header: GreetingBar(user.firstName)\n  grid(columns: adaptive(160)) {\n    MetricCard(title: "Focus", value: "4h 20m")\n    MetricCard(title: "Streak", value: "18 days")\n  }\n  action: PrimaryButton("Start session")\n}'
+          },
+          {
+            label: 'Step 02 · Tokens & Live Data',
+            headline: 'Bind live APIs and design tokens visually',
+            copy: 'Connect REST, GraphQL, or local state schemas and inspect loading, empty, and error frames directly on the canvas.',
+            code: 'binding metrics = fetch("/api/focus/summary")\n\ntokens {\n  surface: "#0D0D0D"\n  accent:  "#F0A24C"\n  radius:  14.dp\n}'
+          },
+          {
+            label: 'Step 03 · Release & Export',
+            headline: 'Ship store binaries or clean git commits',
+            copy: 'Shipcraft signs iOS and Android artifacts in the cloud, deploys web previews, and keeps your repository clean with idiomatic source code.',
+            code: '$ shipcraft release --targets ios,android,web\n✓ Built SwiftUI archive (14.8 MB)\n✓ Built Android App Bundle (18.2 MB)\n✓ Deployed web edge bundle (42 KB)'
+          }
+        ];
+
+        var wfLabel = document.getElementById('wfLabel');
+        var wfHeadline = document.getElementById('wfHeadline');
+        var wfCopy = document.getElementById('wfCopy');
+        var wfCode = document.getElementById('wfCode');
+
+        document.querySelectorAll('.workflow-step-btn').forEach(function (stepBtn) {
+          stepBtn.addEventListener('click', function () {
+            var idx = Number(stepBtn.getAttribute('data-step') || 0);
+            var step = WORKFLOW_STEPS[idx];
+            if (!step) return;
+            document.querySelectorAll('.workflow-step-btn').forEach(function (b) {
+              b.setAttribute('aria-selected', 'false');
+            });
+            stepBtn.setAttribute('aria-selected', 'true');
+            wfLabel.textContent = step.label;
+            wfHeadline.textContent = step.headline;
+            wfCopy.textContent = step.copy;
+            wfCode.textContent = step.code;
+          });
+        });
+
+        /* 5. Billing Toggle */
+        document.querySelectorAll('.billing-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var mode = btn.getAttribute('data-billing') || 'monthly';
+            document.querySelectorAll('.billing-btn').forEach(function (b) {
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            document.querySelectorAll('.plan-price').forEach(function (el) {
+              el.textContent = el.getAttribute('data-' + mode) || '$0';
+            });
+          });
+        });
+
+        /* 6. FAQ Accordion */
+        document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var item = trigger.closest('.faq-item');
+            var expanded = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            if (item) {
+              item.classList.toggle('is-open', !expanded);
+            }
+          });
+        });
+
+        /* 7. Newsletter Form */
+        var newsletterForm = document.getElementById('newsletterForm');
+        var newsletterInput = document.getElementById('newsletterEmail');
+        var newsletterStatus = document.getElementById('newsletterStatus');
+
+        if (newsletterForm && newsletterInput && newsletterStatus) {
+          newsletterForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var value = newsletterInput.value.trim();
+            var isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+            newsletterStatus.classList.remove('is-success', 'is-error');
+
+            if (!isValid) {
+              newsletterStatus.textContent = 'Please enter a valid email address.';
+              newsletterStatus.classList.add('is-error');
+              newsletterInput.focus();
+              return;
+            }
+
+            newsletterStatus.textContent = 'Subscribed — look for our next dispatch.';
+            newsletterStatus.classList.add('is-success');
+            newsletterInput.value = '';
+          });
+
+          newsletterInput.addEventListener('input', function () {
+            if (newsletterStatus.classList.contains('is-error')) {
+              newsletterStatus.classList.remove('is-error');
+              newsletterStatus.textContent = 'Unsubscribe anytime';
+            }
+          });
+        }
+
+        /* 8. Quick-Start Workspace Modal */
+        var startDialog = document.getElementById('startDialog');
+        var closeModalBtn = document.getElementById('closeStartDialog');
+        var startProjectForm = document.getElementById('startProjectForm');
+        var projectPrompt = document.getElementById('projectPrompt');
+        var dialogStatus = document.getElementById('dialogStatus');
+        var dialogSubtitle = document.getElementById('dialogSubtitle');
+        var targetButtons = document.querySelectorAll('.target-toggle');
+
+        document.querySelectorAll('[data-open-start]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            if (!startDialog || typeof startDialog.showModal !== 'function') return;
+            var source = trigger.getAttribute('data-open-start') || 'Workspace';
+            dialogStatus.textContent = '';
+            if (source.indexOf('Plan') !== -1) {
+              dialogSubtitle.textContent =
+                'Starting with ' + source + '. Describe your app and pick your target surfaces below.';
+            } else {
+              dialogSubtitle.textContent =
+                'Describe what you want to build and select your target surfaces. Canvas and code stay synced automatically.';
+            }
+            startDialog.showModal();
+          });
+        });
+
+        if (closeModalBtn && startDialog) {
+          closeModalBtn.addEventListener('click', function () {
+            startDialog.close();
+          });
+        }
+
+        if (startDialog) {
+          startDialog.addEventListener('click', function (event) {
+            var rect = startDialog.getBoundingClientRect();
+            var inside =
+              event.clientX >= rect.left &&
+              event.clientX <= rect.right &&
+              event.clientY >= rect.top &&
+              event.clientY <= rect.bottom;
+            if (!inside) {
+              startDialog.close();
+            }
+          });
+        }
+
+        targetButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var pressed = btn.getAttribute('aria-pressed') === 'true';
+            btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          });
+        });
+
+        if (startProjectForm) {
+          startProjectForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var activeTargets = [];
+            targetButtons.forEach(function (btn) {
+              if (btn.getAttribute('aria-pressed') === 'true') {
+                activeTargets.push(btn.getAttribute('data-target'));
+              }
+            });
+
+            if (activeTargets.length === 0) {
+              dialogStatus.textContent = 'Select at least one target surface.';
+              return;
+            }
+
+            var idea = projectPrompt.value.trim();
+            dialogStatus.textContent = idea
+              ? 'Workspace ready for ' + activeTargets.join(', ') + '.'
+              : 'Blank canvas synced for ' + activeTargets.join(', ') + '.';
+          });
+        }
+
+        /* 9. Footer Info Toast */
+        var infoToast = document.getElementById('infoToast');
+        var toastTitle = document.getElementById('toastTitle');
+        var toastBody = document.getElementById('toastBody');
+        var toastTimer = null;
+
+        function showToast(title, body) {
+          if (!infoToast || !toastTitle || !toastBody) return;
+          toastTitle.textContent = title;
+          toastBody.textContent = body;
+          infoToast.classList.add('is-visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            infoToast.classList.remove('is-visible');
+          }, 3600);
+        }
+
+        document.querySelectorAll('[data-info-title]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            event.preventDefault();
+            showToast(
+              link.getAttribute('data-info-title') || 'Shipcraft',
+              link.getAttribute('data-info-body') || ''
+            );
+          });
+        });
+
+        if (infoToast) {
+          infoToast.addEventListener('click', function () {
+            infoToast.classList.remove('is-visible');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

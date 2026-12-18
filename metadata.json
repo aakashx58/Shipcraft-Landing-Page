@@ -1,0 +1,6 @@
+{
+  "name": "Shipcraft — Closing CTA & Footer",
+  "description": "Closing CTA and footer section for Shipcraft, an app builder that keeps canvas, code, and native surfaces in sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
